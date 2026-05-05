@@ -247,6 +247,11 @@ fn addTests(
         .argv = &.{"--help"},
         .check = .{ .expect_stderr_match = "Usage" },
     });
+    tests.addWithClean(.{
+        .name = "test-usage-help-command",
+        .argv = &.{"help"},
+        .check = .{ .expect_stderr_match = "Usage" },
+    });
 
     tests.addWithClean(.{
         .name = "test-fetch-index",

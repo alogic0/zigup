@@ -464,6 +464,14 @@ pub fn main2() !u8 {
         try help(allocator);
         return 1;
     }
+    if (std.mem.eql(u8, "help", args[0])) {
+        if (args.len != 1) {
+            std.log.err("help does not accept any cmdline arguments", .{});
+            return 1;
+        }
+        try help(allocator);
+        return 0;
+    }
     if (std.mem.eql(u8, "get-install-dir", args[0])) {
         if (args.len != 1) {
             std.log.err("get-install-dir does not accept any cmdline arguments", .{});
